@@ -213,7 +213,7 @@ export const OurStory: FC = () => {
               </div>
             </div>
 
-            {/* ================= MOBILE: Interactive Swipeable Story Card ================= */}
+            {/* ================= MOBILE: Overlapping Polaroid Switcher ================= */}
             <div
               className="md:hidden"
               onTouchStart={(e) => {
@@ -233,66 +233,99 @@ export const OurStory: FC = () => {
                 }
               }}
             >
-              {/* Segmented Pill Toggle */}
-              <div className="flex justify-center mb-5">
-                <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/90 border border-brand-sand shadow-sm">
-                  {chapters.map((ch, idx) => {
-                    const isActive = idx === activeChapterIdx;
-                    return (
-                      <button
-                        key={ch.id}
-                        type="button"
-                        onClick={() => setActiveChapterIdx(idx)}
-                        className={`px-5 py-2 rounded-full text-[11px] font-sans font-bold uppercase tracking-[0.16em] transition-all whitespace-nowrap ${
-                          isActive
-                            ? 'bg-brand-espresso text-brand-goldLight shadow-sm'
-                            : 'text-brand-muted hover:text-brand-espresso'
-                        }`}
-                      >
-                        {ch.speaker}
-                      </button>
-                    );
-                  })}
-                </div>
+              {/* Overlapping Polaroid Duo */}
+              <div className="relative flex items-center justify-center pt-2 pb-4 mb-2">
+                {chapters.map((ch, idx) => {
+                  const isActive = idx === activeChapterIdx;
+                  const isLeft = idx === 0;
+                  const restRotate = isLeft ? -7 : 7;
+                  const activeRotate = isLeft ? -2 : 2;
+                  return (
+                    <motion.button
+                      key={ch.id}
+                      type="button"
+                      onClick={() => setActiveChapterIdx(idx)}
+                      aria-label={`Read ${ch.speaker}'s perspective`}
+                      aria-pressed={isActive}
+                      initial={false}
+                      animate={{
+                        scale: isActive ? 1.04 : 0.9,
+                        rotate: isActive ? activeRotate : restRotate,
+                        y: isActive ? -6 : 8,
+                        x: isLeft ? (isActive ? 10 : -4) : isActive ? -10 : 4,
+                        opacity: isActive ? 1 : 0.78,
+                      }}
+                      transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+                      style={{ zIndex: isActive ? 20 : 10 }}
+                      className={`group relative w-[142px] bg-white p-2 pb-3 rounded-[4px] border transition-shadow cursor-pointer focus:outline-none ${
+                        isLeft ? '-mr-5' : '-ml-5'
+                      } ${
+                        isActive
+                          ? 'border-brand-gold/60 shadow-[0_18px_38px_-12px_rgba(32,38,24,0.38)]'
+                          : 'border-brand-sand/80 shadow-[0_10px_24px_-12px_rgba(32,38,24,0.25)]'
+                      }`}
+                    >
+                      <div className="aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-brand-espresso relative">
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          src={ch.image}
+                          alt={ch.imageAlt}
+                          className={`w-full h-full object-cover transition-all duration-500 ${
+                            ch.objectPosition || 'object-top'
+                          } ${isActive ? 'grayscale-0 brightness-100' : 'grayscale-[40%] brightness-95'}`}
+                        />
+                      </div>
+                      <div className="pt-2 flex items-center justify-center gap-1.5">
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                            isActive ? 'bg-brand-goldDark' : 'bg-brand-sand'
+                          }`}
+                        />
+                        <span
+                          className={`font-serif italic text-[17px] leading-none transition-colors ${
+                            isActive ? 'text-brand-espresso' : 'text-brand-muted'
+                          }`}
+                        >
+                          {ch.speaker}
+                        </span>
+                      </div>
+                    </motion.button>
+                  );
+                })}
               </div>
 
-              {/* Swipeable Story Card */}
+              <p className="text-center text-[10px] font-sans uppercase tracking-[0.22em] text-brand-muted mb-5">
+                Tap a photo or swipe &harr;
+              </p>
+
+              {/* Compact Editorial Story Card */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeChapter.id}
-                  initial={{ opacity: 0, x: 18 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -18 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="bg-white/80 rounded-3xl overflow-hidden border border-brand-sand/70 shadow-lg"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                  className="bg-white/85 rounded-3xl border border-brand-sand/70 shadow-lg p-5 sm:p-6"
                 >
-                  {/* Compact Editorial Portrait Banner */}
-                  <div className="relative aspect-[16/11] bg-brand-espresso overflow-hidden">
-                    <img
-                      loading="lazy"
-                      decoding="async"
-                      src={activeChapter.image}
-                      alt={activeChapter.imageAlt}
-                      className={`w-full h-full object-cover ${activeChapter.objectPosition || 'object-top'}`}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
-                    <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between pointer-events-none">
-                      <div>
-                        <span className="text-[10px] font-sans uppercase tracking-[0.24em] text-[#E6C687] font-bold block">
-                          {activeChapter.label}
-                        </span>
-                        <p className="font-serif italic text-3xl text-white leading-tight drop-shadow">
-                          {activeChapter.speaker}
-                        </p>
-                      </div>
-                      <span className="text-[10px] font-sans tracking-widest text-white/75 uppercase">
-                        Swipe &harr;
+                  {/* Speaker Header */}
+                  <div className="flex items-end justify-between gap-3 pb-3.5 mb-4 border-b border-brand-espresso/10">
+                    <div>
+                      <span className="text-[10px] font-sans uppercase tracking-[0.24em] text-brand-goldDark font-bold block">
+                        {activeChapter.label}
                       </span>
+                      <h3 className="font-serif italic text-3xl text-brand-espresso leading-tight mt-0.5">
+                        {activeChapter.speaker}
+                      </h3>
                     </div>
+                    <span className="text-[10px] font-mono tracking-widest text-brand-muted uppercase pb-1">
+                      0{activeChapterIdx + 1} / 0{chapters.length}
+                    </span>
                   </div>
 
                   {/* Readable Story Body */}
-                  <div className="p-5 sm:p-6 space-y-3.5 text-brand-espresso/85 font-sans text-[15px] leading-[1.72]">
+                  <div className="space-y-3.5 text-brand-espresso/85 font-sans text-[15px] leading-[1.72]">
                     {activeChapter.paragraphs.map((p, pIdx) => (
                       <p key={pIdx}>{renderFormattedText(p)}</p>
                     ))}

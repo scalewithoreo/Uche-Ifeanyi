@@ -291,15 +291,15 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onComplete, onOpen
                 </div>
               </motion.button>
 
-              {/* Quiet whisper prompt positioned neatly under the seal with breathing room */}
+              {/* Crisp bold prompt positioned neatly under the seal with breathing room */}
               <motion.p
                 initial={{ opacity: 0, y: 6 }}
                 animate={
                   stage === 'opening'
                     ? { opacity: 0, transition: { duration: 0.25 } }
-                    : { opacity: [0.55, 0.92, 0.55], transition: { repeat: Infinity, duration: 3.2, ease: 'easeInOut' } }
+                    : { opacity: [0.78, 1, 0.78], transition: { repeat: Infinity, duration: 3.2, ease: 'easeInOut' } }
                 }
-                className="mt-8 sm:mt-10 text-center font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.32em] text-[#5D5442] whitespace-nowrap pointer-events-none select-none"
+                className="mt-8 sm:mt-10 text-center font-sans font-bold text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#353022] drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)] whitespace-nowrap pointer-events-none select-none"
               >
                 Tap the seal to open
               </motion.p>
