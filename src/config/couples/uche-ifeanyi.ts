@@ -17,7 +17,7 @@ export const ucheIfeanyiConfig: WeddingConfig = {
     hashtag: '#U&Iforever',
     locationText: 'Lagos, Nigeria',
     dateTeaser: 'March 2027',
-    logoImage: '/assets/uche-ifeanyi/wax-seal-ui.svg?v=3',
+    logoImage: '/assets/uche-ifeanyi/wax-seal-ui.svg?v=4',
     heroImage: '/assets/uche-ifeanyi/hero-mock.jpg?v=1',
     heroMobileImage: '/assets/uche-ifeanyi/hero-mock.jpg?v=1',
     heroObjectPosition: 'center center',
@@ -88,7 +88,7 @@ export const ucheIfeanyiConfig: WeddingConfig = {
     introStyle: 'envelope',
     envelope: {
       monogram: 'U&I',
-      waxSealImage: '/assets/uche-ifeanyi/wax-seal-ui.svg?v=3',
+      waxSealImage: '/assets/uche-ifeanyi/wax-seal-ui.svg?v=4',
       paperTextureImage: '/assets/cotton-paper-texture.jpg',
       variant: 'atelier',
     },

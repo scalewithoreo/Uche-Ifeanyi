@@ -285,7 +285,7 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onComplete, onOpen
                   <img
                     src={wedding.theme.envelope?.waxSealImage}
                     alt={`${wedding.couple.title} Wax Seal`}
-                    className="w-full h-full object-contain select-none pointer-events-none"
+                    className="w-full h-full object-contain select-none pointer-events-none drop-shadow-[0_10px_18px_rgba(68,58,40,0.28)]"
                     draggable={false}
                   />
                 </div>

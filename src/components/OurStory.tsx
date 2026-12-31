@@ -204,6 +204,22 @@ export const OurStory: FC = () => {
     }
   };
 
+  // Mobile: switch perspective and smoothly scroll back to the top of the Our Story section
+  const switchMobileChapter = (idx: number, shouldScrollTop = false) => {
+    setActiveChapterIdx(idx);
+    if (!shouldScrollTop) return;
+
+    const section = document.getElementById('our-story');
+    if (section) {
+      const targetTop = Math.max(0, section.getBoundingClientRect().top + window.scrollY - 64);
+      if ((window as any).lenis?.scrollTo) {
+        (window as any).lenis.scrollTo(targetTop, { duration: 0.9 });
+      } else {
+        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+      }
+    }
+  };
+
   const renderFormattedText = (text: string) => {
     const lines = text.split('\n');
     return lines.map((line, lineIdx) => {
@@ -538,7 +554,7 @@ export const OurStory: FC = () => {
                     {isPolaroidDocked && (
                       <button
                         type="button"
-                        onClick={() => setActiveChapterIdx((prev) => (prev + 1) % chapters.length)}
+                        onClick={() => switchMobileChapter((activeChapterIdx + 1) % chapters.length, true)}
                         className="text-[9px] font-sans font-bold uppercase tracking-[0.16em] text-brand-goldDark hover:text-brand-espresso underline underline-offset-2"
                       >
                         Next: {chapters[(activeChapterIdx + 1) % chapters.length]?.speaker}
@@ -572,7 +588,7 @@ export const OurStory: FC = () => {
                     <div className="pt-4 mt-4 border-t border-brand-sand/60 flex items-center justify-center">
                       <button
                         type="button"
-                        onClick={() => setActiveChapterIdx((prev) => (prev + 1) % chapters.length)}
+                        onClick={() => switchMobileChapter((activeChapterIdx + 1) % chapters.length, true)}
                         className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-brand-espresso text-brand-goldLight text-[10px] font-sans font-bold uppercase tracking-[0.16em] shrink-0 active:scale-95 transition-transform"
                       >
                         {activeChapterIdx === 0 ? (
