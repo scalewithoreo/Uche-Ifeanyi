@@ -8,7 +8,7 @@
 
   <!-- High-contrast editorial U & I monogram with clean horizontal split -->
   <g mask="url(#splitCutOlive)" fill="#556122">
-    <!-- Bold high-contrast serif U -->
+    <!-- Bold high-contrast serif U (right stem outer edge at x=333) -->
     <path d="
       M 102 26
       L 208 26
@@ -27,18 +27,7 @@
       C 122 42, 116 31, 102 26
       Z
     "/>
-    <!-- Editorial italic serif & -->
-    <text
-      x="398"
-      y="238"
-      text-anchor="middle"
-      font-family="Georgia, 'Times New Roman', serif"
-      font-style="italic"
-      font-size="185"
-      font-weight="400"
-      fill="#556122"
-    >&amp;</text>
-    <!-- Bold high-contrast serif I -->
+    <!-- Bold high-contrast serif I (left stem edge at x=486) -->
     <path d="
       M 464 26
       L 574 26
@@ -53,7 +42,19 @@
     "/>
   </g>
 
-  <!-- Centered wide-tracked names cutting through the monogram -->
+  <!-- Refined smaller italic serif & centered exactly between U (333) and I (486) at x=410 -->
+  <text
+    x="410"
+    y="112"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-style="italic"
+    font-size="88"
+    font-weight="400"
+    fill="#556122"
+  >&amp;</text>
+
+  <!-- Centered wide-tracked names cutting cleanly through the monogram -->
   <text
     x="340"
     y="183"
