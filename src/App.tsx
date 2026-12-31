@@ -126,7 +126,7 @@ export function App() {
         />
       )}
       <Navbar onOpenRsvp={scrollToRsvp} />
-      <main className="overflow-x-hidden w-full max-w-[100vw]">
+      <main className="overflow-x-clip w-full max-w-[100vw]">
         <Hero onRsvpClick={scrollToRsvp} revealReady={isHeroRevealing} />
         <WarmWelcome />
         <OurStory />
