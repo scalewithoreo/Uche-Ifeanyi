@@ -353,7 +353,7 @@ export const EventDetails: FC<EventDetailsProps> = ({ onNotify }) => {
               {isSingleView ? (
                 /* Wedding Reception Only (Exclusive Reception View) */
                 <div className="space-y-4 mt-4">
-                  <div className="rounded-2xl bg-white/[0.07] border border-white/15 p-5 backdrop-blur-sm">
+                  <div className="rounded-2xl bg-white/[0.07] border border-[#E6C687]/25 p-5 backdrop-blur-sm">
                     <div className="flex items-center justify-between gap-2 mb-2.5">
                       <span className="text-[11px] uppercase tracking-[0.18em] text-brand-cream/80 font-sans font-semibold">
                         {wedding.event.reception.name}
@@ -389,7 +389,7 @@ export const EventDetails: FC<EventDetailsProps> = ({ onNotify }) => {
               ) : wedding.event.church.venueName === wedding.event.reception.venueName ? (
                 /* Unified Single Day Celebration Venue (e.g. Busonma & Bunigom) */
                 <div className="space-y-4 mt-4">
-                  <div className="rounded-2xl bg-white/[0.07] border border-white/15 p-5 backdrop-blur-sm">
+                  <div className="rounded-2xl bg-white/[0.07] border border-[#E6C687]/25 p-5 backdrop-blur-sm">
                     <div className="flex items-center justify-between gap-2 mb-2.5">
                       <span className="text-[11px] uppercase tracking-[0.18em] text-brand-cream/80 font-sans font-semibold">
                         Ceremony &amp; Celebration
@@ -431,7 +431,7 @@ export const EventDetails: FC<EventDetailsProps> = ({ onNotify }) => {
                       )}
 
                       {/* Event 1 */}
-                      <div className="rounded-2xl bg-white/[0.06] border border-white/12 hover:border-[#E6C687]/35 p-4 sm:p-5 backdrop-blur-sm transition-colors">
+                      <div className="rounded-2xl bg-white/[0.06] border border-[#E6C687]/25 hover:border-[#E6C687]/50 p-4 sm:p-5 backdrop-blur-sm transition-colors">
                         <div className="flex items-center justify-between gap-2 mb-2">
                           <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E6C687] font-sans font-bold">
                             01 &bull; {wedding.event.church.name}
@@ -457,7 +457,7 @@ export const EventDetails: FC<EventDetailsProps> = ({ onNotify }) => {
                           href={wedding.event.church.directionsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-3.5 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-brand-cream text-[11px] font-sans font-bold tracking-[0.16em] uppercase transition-all"
+                          className="mt-3.5 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-[#E6C687]/30 text-brand-cream text-[11px] font-sans font-bold tracking-[0.16em] uppercase transition-all"
                         >
                           <span>Get Directions</span>
                           <ExternalLink className="w-3.5 h-3.5 text-[#E6C687]" />
@@ -465,7 +465,7 @@ export const EventDetails: FC<EventDetailsProps> = ({ onNotify }) => {
                       </div>
 
                       {/* Event 2 */}
-                      <div className="rounded-2xl bg-white/[0.06] border border-white/12 hover:border-[#E6C687]/35 p-4 sm:p-5 backdrop-blur-sm transition-colors">
+                      <div className="rounded-2xl bg-white/[0.06] border border-[#E6C687]/25 hover:border-[#E6C687]/50 p-4 sm:p-5 backdrop-blur-sm transition-colors">
                         <div className="flex items-center justify-between gap-2 mb-2">
                           <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E6C687] font-sans font-bold">
                             02 &bull; {wedding.event.reception.name}
