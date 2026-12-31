@@ -569,14 +569,11 @@ export const OurStory: FC = () => {
                     ))}
 
                     {/* Switch to Other Perspective Button */}
-                    <div className="pt-4 mt-4 border-t border-brand-sand/60 flex items-center justify-between gap-2">
-                      <span className="font-serif italic text-lg text-brand-goldDark">
-                        {activeChapterIdx === chapters.length - 1 ? story.signoff : ''}
-                      </span>
+                    <div className="pt-4 mt-4 border-t border-brand-sand/60 flex items-center justify-center">
                       <button
                         type="button"
                         onClick={() => setActiveChapterIdx((prev) => (prev + 1) % chapters.length)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-espresso text-brand-goldLight text-[10px] font-sans font-bold uppercase tracking-[0.16em] shrink-0 active:scale-95 transition-transform"
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-brand-espresso text-brand-goldLight text-[10px] font-sans font-bold uppercase tracking-[0.16em] shrink-0 active:scale-95 transition-transform"
                       >
                         {activeChapterIdx === 0 ? (
                           <>
@@ -593,6 +590,13 @@ export const OurStory: FC = () => {
                     </div>
                   </motion.div>
                 </AnimatePresence>
+              </div>
+
+              {/* Signoff cleanly below the mobile story card */}
+              <div className="mt-7 text-center">
+                <p className="font-serif italic text-2xl text-brand-goldDark">
+                  {story.signoff}
+                </p>
               </div>
             </div>
           </>
