@@ -345,127 +345,161 @@ export const EventDetails: FC<EventDetailsProps> = ({ onNotify }) => {
             <div className="absolute -bottom-10 -right-10 w-64 h-64 rounded-full bg-brand-gold/5 blur-3xl pointer-events-none z-0" />
 
             <div className="relative z-10">
-              <div className="flex items-center gap-2 text-[#E6C687] text-xs uppercase tracking-[0.25em] font-sans font-bold mb-4 drop-shadow-sm">
-                <MapPin className="w-4 h-4 text-[#E6C687]" />
-                <span>Venue & Location</span>
+              <div className="flex items-center gap-2 text-[#E6C687] text-[11px] uppercase tracking-[0.26em] font-sans font-bold mb-2 drop-shadow-sm">
+                <MapPin className="w-3.5 h-3.5 text-[#E6C687]" />
+                <span>Venue &amp; Location</span>
               </div>
 
               {isSingleView ? (
                 /* Wedding Reception Only (Exclusive Reception View) */
-                <div className="space-y-4">
-                  <div className="border-l-2 border-[#E6C687] pl-4 py-1">
-                    <span className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#E6C687] font-bold block mb-1.5 drop-shadow-sm">
-                      {wedding.event.reception.date || 'Saturday, January 9, 2027'} {wedding.event.reception.time ? `• ${wedding.event.reception.time}` : ''}
-                    </span>
-                    <span className="text-xs uppercase tracking-wider text-brand-cream/70 font-sans font-medium block">
-                      {wedding.event.reception.name}
-                    </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-brand-ivory font-light leading-tight drop-shadow-md mt-1">
+                <div className="space-y-4 mt-4">
+                  <div className="rounded-2xl bg-white/[0.07] border border-white/15 p-5 backdrop-blur-sm">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <span className="text-[11px] uppercase tracking-[0.18em] text-brand-cream/80 font-sans font-semibold">
+                        {wedding.event.reception.name}
+                      </span>
+                      {wedding.event.reception.time && (
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#E6C687]/20 border border-[#E6C687]/40 text-[#F3DFAF] text-[11px] font-sans font-bold tracking-wide whitespace-nowrap shrink-0">
+                          {wedding.event.reception.time.replace(' WAT', '')}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="font-serif text-2xl sm:text-3xl text-white font-normal leading-tight">
                       {wedding.event.reception.venueName}
                     </h3>
-                    <p className="text-brand-sand text-[15px] font-sans leading-relaxed drop-shadow-sm mt-1.5 flex items-center gap-1.5">
-                      <MapPin className="w-4 h-4 text-[#E6C687] shrink-0 inline" />
-                      <span>{wedding.event.reception.address}</span>
+                    {wedding.event.reception.date && (
+                      <p className="text-[#E6C687] text-xs font-sans font-semibold tracking-wide mt-1">
+                        {wedding.event.reception.date}
+                      </p>
+                    )}
+                    <p className="text-brand-sand/85 text-sm font-sans leading-relaxed mt-2.5">
+                      {wedding.event.reception.address}
                     </p>
+                    <a
+                      href={wedding.event.reception.directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl bg-brand-primary hover:bg-brand-primaryDark text-white text-[11px] font-sans font-bold tracking-[0.16em] uppercase transition-all shadow-md"
+                    >
+                      <span>Get Directions</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </div>
               ) : wedding.event.church.venueName === wedding.event.reception.venueName ? (
-                /* Unified Single Day Celebration Venue (e.g. Busonma & Bunigom at Admiralty Conference Centre) */
-                <div className="space-y-4">
-                  <div>
-                    <span className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#E6C687] font-bold block mb-1">
-                      Ceremony &amp; Celebration &bull; 1:00 PM WAT
-                    </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-brand-ivory font-light leading-tight drop-shadow-md">
+                /* Unified Single Day Celebration Venue (e.g. Busonma & Bunigom) */
+                <div className="space-y-4 mt-4">
+                  <div className="rounded-2xl bg-white/[0.07] border border-white/15 p-5 backdrop-blur-sm">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <span className="text-[11px] uppercase tracking-[0.18em] text-brand-cream/80 font-sans font-semibold">
+                        Ceremony &amp; Celebration
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#E6C687]/20 border border-[#E6C687]/40 text-[#F3DFAF] text-[11px] font-sans font-bold tracking-wide whitespace-nowrap shrink-0">
+                        1:00 PM
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-2xl sm:text-3xl text-white font-normal leading-tight">
                       {wedding.event.church.venueName}
                     </h3>
+                    <p className="text-brand-sand/85 text-sm font-sans leading-relaxed mt-2.5">
+                      {wedding.event.church.address}
+                    </p>
+                    <a
+                      href={wedding.event.church.directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl bg-brand-primary hover:bg-brand-primaryDark text-white text-[11px] font-sans font-bold tracking-[0.16em] uppercase transition-all shadow-md"
+                    >
+                      <span>Get Directions</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
                   </div>
-                  <p className="text-brand-sand text-[17px] font-sans leading-relaxed drop-shadow-sm">
-                    {wedding.event.church.address}
-                  </p>
                 </div>
               ) : (
-                /* Split Venues (Church + Reception) */
-                <div className="space-y-6">
-                  {/* Church / Solemnization */}
-                  <div className="border-l-2 border-[#E6C687] pl-4 py-1">
-                    <span className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#E6C687] font-bold block mb-1">
-                      {wedding.event.church.date || 'Thursday, January 7, 2027'} {wedding.event.church.time ? `• ${wedding.event.church.time}` : ''}
-                    </span>
-                    <span className="text-xs uppercase tracking-wider text-brand-cream/70 font-sans font-medium block">
-                      {wedding.event.church.name}
-                    </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-brand-ivory font-light leading-tight drop-shadow-md mt-1">
-                      {wedding.event.church.venueName}
-                    </h3>
-                    <p className="text-brand-sand text-[15px] font-sans leading-relaxed drop-shadow-sm mt-1.5 flex items-center gap-1.5">
-                      <MapPin className="w-4 h-4 text-[#E6C687] shrink-0 inline" />
-                      <span>{wedding.event.church.address}</span>
-                    </p>
-                  </div>
+                /* Split Venues — Clean Stacked Editorial Cards with Per-Event Directions */
+                (() => {
+                  const sameDay =
+                    Boolean(wedding.event.church.date) &&
+                    wedding.event.church.date === wedding.event.reception.date;
 
-                  {/* Reception */}
-                  <div className="border-l-2 border-[#E6C687] pl-4 py-1">
-                    <span className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#E6C687] font-bold block mb-1">
-                      {wedding.event.reception.date || 'Saturday, January 9, 2027'} {wedding.event.reception.time ? `• ${wedding.event.reception.time}` : ''}
-                    </span>
-                    <span className="text-xs uppercase tracking-wider text-brand-cream/70 font-sans font-medium block">
-                      {wedding.event.reception.name}
-                    </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-brand-ivory font-light leading-tight drop-shadow-md mt-1">
-                      {wedding.event.reception.venueName}
-                    </h3>
-                    <p className="text-brand-sand text-[15px] font-sans leading-relaxed drop-shadow-sm mt-1.5 flex items-center gap-1.5">
-                      <MapPin className="w-4 h-4 text-[#E6C687] shrink-0 inline" />
-                      <span>{wedding.event.reception.address}</span>
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
+                  return (
+                    <div className="space-y-4">
+                      {sameDay && (
+                        <p className="text-brand-cream/90 text-sm font-sans font-medium pb-1 border-b border-white/10">
+                          {wedding.event.church.date}
+                        </p>
+                      )}
 
-            <div className="relative z-10 mt-8 pt-6 border-t border-white/10 flex flex-col gap-3">
-              {isSingleView ? (
-                <a
-                  href={wedding.event.reception.directionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-brand-primary hover:bg-brand-primaryDark text-white text-xs font-sans font-semibold tracking-widest uppercase transition-all duration-300 shadow-lg hover:scale-105"
-                >
-                  <span>Reception Directions (Google Maps)</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              ) : wedding.event.church.venueName === wedding.event.reception.venueName ? (
-                <a
-                  href={wedding.event.church.directionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-brand-primary hover:bg-brand-primaryDark text-white text-xs font-sans font-semibold tracking-widest uppercase transition-all duration-300 shadow-lg hover:scale-105"
-                >
-                  <span>Get Venue Directions (Google Maps)</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              ) : (
-                <>
-                  <a
-                    href={wedding.event.church.directionsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-white/10 hover:bg-white/20 text-brand-cream text-xs font-sans font-semibold tracking-widest uppercase transition-all duration-300 backdrop-blur-sm"
-                  >
-                    <span>{wedding.event.church.name.includes('Solemnization') ? 'Solemnization Directions (Maps)' : 'Church Directions (Maps)'}</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={wedding.event.reception.directionsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-brand-primary hover:bg-brand-primaryDark text-white text-xs font-sans font-semibold tracking-widest uppercase transition-all duration-300 shadow-md"
-                  >
-                    <span>Reception Directions (Maps)</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                </>
+                      {/* Event 1 */}
+                      <div className="rounded-2xl bg-white/[0.06] border border-white/12 hover:border-[#E6C687]/35 p-4 sm:p-5 backdrop-blur-sm transition-colors">
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E6C687] font-sans font-bold">
+                            01 &bull; {wedding.event.church.name}
+                          </span>
+                          {wedding.event.church.time && (
+                            <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-brand-cream text-[10px] sm:text-[11px] font-sans font-bold tracking-wide whitespace-nowrap shrink-0">
+                              {wedding.event.church.time.replace(' WAT', '')}
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="font-serif text-2xl sm:text-[28px] text-white font-normal leading-tight">
+                          {wedding.event.church.venueName}
+                        </h3>
+                        {!sameDay && wedding.event.church.date && (
+                          <p className="text-[#E6C687]/90 text-xs font-sans font-medium mt-1">
+                            {wedding.event.church.date}
+                          </p>
+                        )}
+                        <p className="text-brand-sand/80 text-xs sm:text-sm font-sans leading-relaxed mt-2">
+                          {wedding.event.church.address}
+                        </p>
+                        <a
+                          href={wedding.event.church.directionsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-3.5 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-brand-cream text-[11px] font-sans font-bold tracking-[0.16em] uppercase transition-all"
+                        >
+                          <span>Get Directions</span>
+                          <ExternalLink className="w-3.5 h-3.5 text-[#E6C687]" />
+                        </a>
+                      </div>
+
+                      {/* Event 2 */}
+                      <div className="rounded-2xl bg-white/[0.06] border border-white/12 hover:border-[#E6C687]/35 p-4 sm:p-5 backdrop-blur-sm transition-colors">
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E6C687] font-sans font-bold">
+                            02 &bull; {wedding.event.reception.name}
+                          </span>
+                          {wedding.event.reception.time && (
+                            <span className="px-2.5 py-0.5 rounded-full bg-brand-primary/35 border border-brand-primaryLight/45 text-white text-[10px] sm:text-[11px] font-sans font-bold tracking-wide whitespace-nowrap shrink-0">
+                              {wedding.event.reception.time.replace(' WAT', '')}
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="font-serif text-2xl sm:text-[28px] text-white font-normal leading-tight">
+                          {wedding.event.reception.venueName}
+                        </h3>
+                        {!sameDay && wedding.event.reception.date && (
+                          <p className="text-[#E6C687]/90 text-xs font-sans font-medium mt-1">
+                            {wedding.event.reception.date}
+                          </p>
+                        )}
+                        <p className="text-brand-sand/80 text-xs sm:text-sm font-sans leading-relaxed mt-2">
+                          {wedding.event.reception.address}
+                        </p>
+                        <a
+                          href={wedding.event.reception.directionsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-3.5 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-primary hover:bg-brand-primaryDark text-white text-[11px] font-sans font-bold tracking-[0.16em] uppercase transition-all shadow-md"
+                        >
+                          <span>Get Directions</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })()
               )}
             </div>
           </motion.div>
