@@ -27,6 +27,17 @@
       C 122 42, 116 31, 102 26
       Z
     "/>
+    <!-- Balanced italic serif & centered exactly between U (333) and I (486) at x=410 -->
+    <text
+      x="410"
+      y="222"
+      text-anchor="middle"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-style="italic"
+      font-size="145"
+      font-weight="400"
+      fill="#556122"
+    >&amp;</text>
     <!-- Bold high-contrast serif I (left stem edge at x=486) -->
     <path d="
       M 464 26
@@ -42,19 +53,7 @@
     "/>
   </g>
 
-  <!-- Refined smaller italic serif & centered exactly between U (333) and I (486) at x=410 -->
-  <text
-    x="410"
-    y="112"
-    text-anchor="middle"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-style="italic"
-    font-size="88"
-    font-weight="400"
-    fill="#556122"
-  >&amp;</text>
-
-  <!-- Centered wide-tracked names cutting cleanly through the monogram -->
+  <!-- Centered wide-tracked names cutting cleanly through U, &, and I -->
   <text
     x="340"
     y="183"
