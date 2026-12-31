@@ -268,24 +268,35 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onComplete, onOpen
                 animate={
                   stage === 'opening'
                     ? {
-                        scale: 1.12,
+                        scale: 1.08,
                         y: -18,
                         opacity: 0,
                         transition: { duration: 0.42, ease: 'easeOut' },
                       }
-                    : {
-                        scale: [1, 1.028, 1],
-                        transition: { repeat: Infinity, duration: 2.8, ease: 'easeInOut' },
-                      }
+                    : { opacity: 1 }
                 }
-                className="relative cursor-pointer focus:outline-none rounded-full active:scale-95 hover:scale-105 transition-transform touch-manipulation"
+                className="relative cursor-pointer focus:outline-none rounded-full active:scale-95 hover:scale-[1.03] transition-transform touch-manipulation"
                 aria-label="Tap the seal to open invitation"
               >
-                <div className="w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 flex items-center justify-center pointer-events-none">
+                {/* Crisp soft shadow circle behind seal (keeps SVG off iOS filter/compositor blur buffer) */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-[8%] rounded-full shadow-[0_12px_26px_rgba(68,58,40,0.3)]"
+                />
+                {/* Subtle gentle pulsing ring inviting the tap without scaling the SVG itself */}
+                {stage !== 'opening' && (
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ scale: [1, 1.09, 1], opacity: [0.35, 0, 0.35] }}
+                    transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }}
+                    className="pointer-events-none absolute inset-[6%] rounded-full border border-[#8A7A60]/45"
+                  />
+                )}
+                <div className="relative z-10 w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 flex items-center justify-center pointer-events-none">
                   <img
                     src={wedding.theme.envelope?.waxSealImage}
                     alt={`${wedding.couple.title} Wax Seal`}
-                    className="w-full h-full object-contain select-none pointer-events-none drop-shadow-[0_10px_18px_rgba(68,58,40,0.28)]"
+                    className="w-full h-full object-contain select-none pointer-events-none"
                     draggable={false}
                   />
                 </div>
