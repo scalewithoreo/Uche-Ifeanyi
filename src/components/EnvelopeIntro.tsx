@@ -260,8 +260,8 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onComplete, onOpen
               </svg>
             </motion.div>
 
-            {/* ================= EMBOSSED UI WAX SEAL (CENTER) ================= */}
-            <div className="absolute top-[50.5%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 pointer-events-auto">
+            {/* ================= EMBOSSED U & I WAX SEAL + PROMPT (CENTER) ================= */}
+            <div className="absolute top-[50.5%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 flex flex-col items-center pointer-events-auto">
               <motion.button
                 type="button"
                 onClick={handleTrigger}
@@ -281,7 +281,7 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onComplete, onOpen
                 className="relative cursor-pointer focus:outline-none rounded-full active:scale-95 hover:scale-105 transition-transform touch-manipulation"
                 aria-label="Tap the seal to open invitation"
               >
-                <div className="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 flex items-center justify-center pointer-events-none">
+                <div className="w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 flex items-center justify-center pointer-events-none">
                   <img
                     src={wedding.theme.envelope?.waxSealImage}
                     alt={`${wedding.couple.title} Wax Seal`}
@@ -290,20 +290,20 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onComplete, onOpen
                   />
                 </div>
               </motion.button>
-            </div>
 
-            {/* Quiet serif whisper prompt near the bottom (inviteatelier style) */}
-            <motion.p
-              initial={{ opacity: 0, y: 6 }}
-              animate={
-                stage === 'opening'
-                  ? { opacity: 0, transition: { duration: 0.25 } }
-                  : { opacity: [0.55, 0.9, 0.55], transition: { repeat: Infinity, duration: 3.2, ease: 'easeInOut' } }
-              }
-              className="fixed bottom-12 sm:bottom-14 inset-x-0 z-40 text-center font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.34em] text-[#6B614F] pointer-events-none select-none"
-            >
-              Tap the seal to open
-            </motion.p>
+              {/* Quiet whisper prompt positioned neatly under the seal with breathing room */}
+              <motion.p
+                initial={{ opacity: 0, y: 6 }}
+                animate={
+                  stage === 'opening'
+                    ? { opacity: 0, transition: { duration: 0.25 } }
+                    : { opacity: [0.55, 0.92, 0.55], transition: { repeat: Infinity, duration: 3.2, ease: 'easeInOut' } }
+                }
+                className="mt-8 sm:mt-10 text-center font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.32em] text-[#5D5442] whitespace-nowrap pointer-events-none select-none"
+              >
+                Tap the seal to open
+              </motion.p>
+            </div>
           </motion.div>
         </motion.div>
       </AnimatePresence>

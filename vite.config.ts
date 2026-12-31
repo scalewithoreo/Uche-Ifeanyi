@@ -13,7 +13,7 @@ function coupleMetadataPlugin(coupleKey: 'miracle-malvin' | 'busonma-bunigom' | 
         ? `${productionOrigin}/assets/uche-ifeanyi/og-hero.jpg?v=1`
         : `${productionOrigin}/assets/busonma-bunigom/og-hero.jpg?v=2052`;
       const favicon = isUche
-        ? `/assets/uche-ifeanyi/logo-ui-olive.svg?v=7`
+        ? `/assets/uche-ifeanyi/wax-seal-ui.svg?v=3`
         : `/assets/busonma-bunigom/logo-transparent-gold.png?v=2052`;
       const title = isUche
         ? 'Uche &amp; Ifeanyi — Wedding Celebration (#U&amp;Iforever)'
@@ -69,11 +69,13 @@ export default defineConfig(({ mode }) => {
       vercelProdUrl.includes('busonma') ||
       vercelUrl.includes('busonma'));
 
-  const coupleKey = isBusonma ? 'busonma-bunigom' : 'uche-ifeanyi';
+  const coupleKey = isUche ? 'uche-ifeanyi' : isBusonma ? 'busonma-bunigom' : 'miracle-malvin';
 
-  const productionOrigin = isBusonma
-    ? (vercelProdUrl ? `https://${vercelProdUrl}` : 'https://busonma-bunigom.vercel.app')
-    : (vercelProdUrl ? `https://${vercelProdUrl}` : 'https://uche-ifeanyi.vercel.app');
+  const productionOrigin = isUche
+    ? (vercelProdUrl ? `https://${vercelProdUrl}` : 'https://uche-ifeanyi.vercel.app')
+    : isBusonma
+      ? (vercelProdUrl ? `https://${vercelProdUrl}` : 'https://busonma-bunigom.vercel.app')
+      : 'https://miracle-malvin.vercel.app';
 
   return {
     plugins: [react(), coupleMetadataPlugin(coupleKey, productionOrigin)],
