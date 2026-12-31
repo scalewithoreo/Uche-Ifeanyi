@@ -173,6 +173,7 @@ export const ucheIfeanyiConfig: WeddingConfig = {
     ],
   },
   audio: {
+    src: '/assets/uche-ifeanyi/made-for-me.mp3',
     title: 'Made For Me',
     artist: 'Muni Long',
   },
