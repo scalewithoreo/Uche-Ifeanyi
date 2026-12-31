@@ -1,5 +1,5 @@
 import { FC, useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { useWedding } from '../context/WeddingContext';
 
@@ -8,12 +8,43 @@ export const OurStory: FC = () => {
   const story = wedding.story;
   const chapters = story.chapters;
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
+  const [isPolaroidDocked, setIsPolaroidDocked] = useState(false);
   const chapterRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const polaroidStageRef = useRef<HTMLDivElement | null>(null);
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     setActiveChapterIdx(0);
+    setIsPolaroidDocked(false);
   }, [wedding.id]);
+
+  // Mobile: dock active polaroid to story card top-left as user scrolls past the polaroid stage
+  useEffect(() => {
+    if (!chapters || chapters.length < 2) return;
+
+    const handleScroll = () => {
+      if (window.innerWidth >= 768) {
+        setIsPolaroidDocked(false);
+        return;
+      }
+      const stage = polaroidStageRef.current;
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      setIsPolaroidDocked((prev) => {
+        if (!prev && rect.bottom <= 140) return true;
+        if (prev && rect.bottom > 165) return false;
+        return prev;
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    handleScroll();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, [chapters]);
 
   // Desktop: switch sticky portrait automatically as reader scrolls between speakers
   useEffect(() => {
@@ -213,150 +244,210 @@ export const OurStory: FC = () => {
               </div>
             </div>
 
-            {/* ================= MOBILE: Overlapping Polaroid Switcher ================= */}
-            <div
-              className="md:hidden"
-              onTouchStart={(e) => {
-                touchStartX.current = e.touches[0]?.clientX ?? null;
-              }}
-              onTouchEnd={(e) => {
-                if (touchStartX.current === null) return;
-                const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-                const delta = endX - touchStartX.current;
-                touchStartX.current = null;
-                if (Math.abs(delta) > 50) {
-                  if (delta < 0) {
-                    setActiveChapterIdx((prev) => (prev + 1) % chapters.length);
-                  } else {
-                    setActiveChapterIdx((prev) => (prev - 1 + chapters.length) % chapters.length);
+            {/* ================= MOBILE: Overlapping Polaroid Switcher with Sticky Dock ================= */}
+            <LayoutGroup id="mobile-polaroid-story">
+              <div
+                className="md:hidden"
+                onTouchStart={(e) => {
+                  touchStartX.current = e.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(e) => {
+                  if (touchStartX.current === null) return;
+                  const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+                  const delta = endX - touchStartX.current;
+                  touchStartX.current = null;
+                  if (Math.abs(delta) > 50) {
+                    if (delta < 0) {
+                      setActiveChapterIdx((prev) => (prev + 1) % chapters.length);
+                    } else {
+                      setActiveChapterIdx((prev) => (prev - 1 + chapters.length) % chapters.length);
+                    }
                   }
-                }
-              }}
-            >
-              {/* Overlapping Polaroid Duo */}
-              <div className="relative flex items-center justify-center pt-2 pb-4 mb-2">
-                {chapters.map((ch, idx) => {
-                  const isActive = idx === activeChapterIdx;
-                  const isLeft = idx === 0;
-                  const restRotate = isLeft ? -7 : 7;
-                  const activeRotate = isLeft ? -2 : 2;
-                  return (
-                    <motion.button
-                      key={ch.id}
-                      type="button"
-                      onClick={() => setActiveChapterIdx(idx)}
-                      aria-label={`Read ${ch.speaker}'s perspective`}
-                      aria-pressed={isActive}
-                      initial={false}
-                      animate={{
-                        scale: isActive ? 1.04 : 0.9,
-                        rotate: isActive ? activeRotate : restRotate,
-                        y: isActive ? -6 : 8,
-                        x: isLeft ? (isActive ? 10 : -4) : isActive ? -10 : 4,
-                        opacity: isActive ? 1 : 0.78,
-                      }}
-                      transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-                      style={{ zIndex: isActive ? 20 : 10 }}
-                      className={`group relative w-[142px] bg-white p-2 pb-3 rounded-[4px] border transition-shadow cursor-pointer focus:outline-none ${
-                        isLeft ? '-mr-5' : '-ml-5'
-                      } ${
-                        isActive
-                          ? 'border-brand-gold/60 shadow-[0_18px_38px_-12px_rgba(32,38,24,0.38)]'
-                          : 'border-brand-sand/80 shadow-[0_10px_24px_-12px_rgba(32,38,24,0.25)]'
-                      }`}
-                    >
-                      <div className="aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-brand-espresso relative">
-                        <img
-                          loading="lazy"
-                          decoding="async"
-                          src={ch.image}
-                          alt={ch.imageAlt}
-                          className={`w-full h-full object-cover transition-all duration-500 ${
-                            ch.objectPosition || 'object-top'
-                          } ${isActive ? 'grayscale-0 brightness-100' : 'grayscale-[40%] brightness-95'}`}
-                        />
-                      </div>
-                      <div className="pt-2 flex items-center justify-center gap-1.5">
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                            isActive ? 'bg-brand-goldDark' : 'bg-brand-sand'
-                          }`}
-                        />
-                        <span
-                          className={`font-serif italic text-[17px] leading-none transition-colors ${
-                            isActive ? 'text-brand-espresso' : 'text-brand-muted'
+                }}
+              >
+                {/* Fixed-height Polaroid Duo Stage (prevents layout jump when active polaroid docks) */}
+                <div ref={polaroidStageRef} className="min-h-[252px] flex flex-col items-center justify-center mb-3">
+                  <div className="relative flex items-center justify-center pt-2 pb-4 w-full">
+                    {chapters.map((ch, idx) => {
+                      const isActive = idx === activeChapterIdx;
+                      const isLeft = idx === 0;
+                      const restRotate = isLeft ? -7 : 7;
+                      const activeRotate = isLeft ? -2 : 2;
+
+                      // When docked, keep an invisible spacer for the active slot so the inactive polaroid doesn't shift
+                      if (isActive && isPolaroidDocked) {
+                        return (
+                          <div
+                            key={`${ch.id}-placeholder`}
+                            className={`w-[142px] h-[214px] shrink-0 pointer-events-none ${isLeft ? '-mr-5' : '-ml-5'}`}
+                            aria-hidden="true"
+                          />
+                        );
+                      }
+
+                      return (
+                        <motion.button
+                          key={ch.id}
+                          layoutId={isActive ? `polaroid-active-${ch.id}` : undefined}
+                          type="button"
+                          onClick={() => setActiveChapterIdx(idx)}
+                          aria-label={`Read ${ch.speaker}'s perspective`}
+                          aria-pressed={isActive}
+                          initial={false}
+                          animate={{
+                            scale: isActive ? 1.04 : 0.9,
+                            rotate: isActive ? activeRotate : restRotate,
+                            y: isActive ? -6 : 8,
+                            x: isLeft ? (isActive ? 10 : -4) : isActive ? -10 : 4,
+                            opacity: isActive ? 1 : isPolaroidDocked ? 0.25 : 0.78,
+                          }}
+                          transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+                          style={{ zIndex: isActive ? 20 : 10 }}
+                          className={`group relative w-[142px] bg-white p-2 pb-3 rounded-[4px] border transition-shadow cursor-pointer focus:outline-none ${
+                            isLeft ? '-mr-5' : '-ml-5'
+                          } ${
+                            isActive
+                              ? 'border-brand-gold/60 shadow-[0_18px_38px_-12px_rgba(32,38,24,0.38)]'
+                              : 'border-brand-sand/80 shadow-[0_10px_24px_-12px_rgba(32,38,24,0.25)]'
                           }`}
                         >
-                          {ch.speaker}
+                          <div className="aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-brand-espresso relative">
+                            <img
+                              loading="lazy"
+                              decoding="async"
+                              src={ch.image}
+                              alt={ch.imageAlt}
+                              className={`w-full h-full object-cover transition-all duration-500 ${
+                                ch.objectPosition || 'object-top'
+                              } ${isActive ? 'grayscale-0 brightness-100' : 'grayscale-[40%] brightness-95'}`}
+                            />
+                          </div>
+                          <div className="pt-2 flex items-center justify-center gap-1.5">
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                                isActive ? 'bg-brand-goldDark' : 'bg-brand-sand'
+                              }`}
+                            />
+                            <span
+                              className={`font-serif italic text-[17px] leading-none transition-colors ${
+                                isActive ? 'text-brand-espresso' : 'text-brand-muted'
+                              }`}
+                            >
+                              {ch.speaker}
+                            </span>
+                          </div>
+                        </motion.button>
+                      );
+                    })}
+                  </div>
+
+                  <p
+                    className={`text-center text-[10px] font-sans uppercase tracking-[0.22em] text-brand-muted transition-opacity duration-300 ${
+                      isPolaroidDocked ? 'opacity-0' : 'opacity-100'
+                    }`}
+                  >
+                    Tap a photo or swipe &harr;
+                  </p>
+                </div>
+
+                {/* Compact Editorial Story Card (no overflow-hidden so inner header stays sticky) */}
+                <div className="bg-white/90 rounded-3xl border border-brand-sand/70 shadow-lg px-5 pb-5 sm:px-6 sm:pb-6">
+                  {/* Sticky Speaker Header: Active Polaroid shrinks & docks top-left here */}
+                  <div
+                    className={`sticky top-[70px] z-30 -mx-5 sm:-mx-6 px-5 sm:px-6 pt-4 pb-3.5 mb-3 rounded-t-3xl flex items-center justify-between gap-3 border-b transition-all duration-300 ${
+                      isPolaroidDocked
+                        ? 'bg-white/95 backdrop-blur-md border-brand-gold/25 shadow-[0_10px_24px_-14px_rgba(32,38,24,0.28)]'
+                        : 'bg-white/90 border-brand-espresso/10'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      {isPolaroidDocked && (
+                        <motion.button
+                          layoutId={`polaroid-active-${activeChapter.id}`}
+                          type="button"
+                          onClick={() => setActiveChapterIdx((prev) => (prev + 1) % chapters.length)}
+                          aria-label={`Switch to ${chapters[(activeChapterIdx + 1) % chapters.length]?.speaker}'s perspective`}
+                          transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+                          className="shrink-0 w-[44px] bg-white p-[3px] pb-[6px] rounded-[3px] border border-brand-gold/60 shadow-[0_8px_18px_-6px_rgba(32,38,24,0.35)] -rotate-2 active:scale-95 transition-transform focus:outline-none"
+                        >
+                          <div className="aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-brand-espresso">
+                            <img
+                              src={activeChapter.image}
+                              alt={activeChapter.imageAlt}
+                              className={`w-full h-full object-cover ${activeChapter.objectPosition || 'object-top'}`}
+                            />
+                          </div>
+                        </motion.button>
+                      )}
+
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-sans uppercase tracking-[0.24em] text-brand-goldDark font-bold block leading-tight">
+                          {activeChapter.label}
                         </span>
+                        <h3 className="font-serif italic text-[28px] text-brand-espresso leading-tight">
+                          {activeChapter.speaker}
+                        </h3>
                       </div>
-                    </motion.button>
-                  );
-                })}
-              </div>
-
-              <p className="text-center text-[10px] font-sans uppercase tracking-[0.22em] text-brand-muted mb-5">
-                Tap a photo or swipe &harr;
-              </p>
-
-              {/* Compact Editorial Story Card */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeChapter.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                  className="bg-white/85 rounded-3xl border border-brand-sand/70 shadow-lg p-5 sm:p-6"
-                >
-                  {/* Speaker Header */}
-                  <div className="flex items-end justify-between gap-3 pb-3.5 mb-4 border-b border-brand-espresso/10">
-                    <div>
-                      <span className="text-[10px] font-sans uppercase tracking-[0.24em] text-brand-goldDark font-bold block">
-                        {activeChapter.label}
-                      </span>
-                      <h3 className="font-serif italic text-3xl text-brand-espresso leading-tight mt-0.5">
-                        {activeChapter.speaker}
-                      </h3>
                     </div>
-                    <span className="text-[10px] font-mono tracking-widest text-brand-muted uppercase pb-1">
-                      0{activeChapterIdx + 1} / 0{chapters.length}
-                    </span>
+
+                    <div className="flex flex-col items-end gap-1 shrink-0">
+                      <span className="text-[10px] font-mono tracking-widest text-brand-muted uppercase">
+                        0{activeChapterIdx + 1} / 0{chapters.length}
+                      </span>
+                      {isPolaroidDocked && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveChapterIdx((prev) => (prev + 1) % chapters.length)}
+                          className="text-[9px] font-sans font-bold uppercase tracking-[0.16em] text-brand-goldDark hover:text-brand-espresso underline underline-offset-2"
+                        >
+                          Next: {chapters[(activeChapterIdx + 1) % chapters.length]?.speaker}
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   {/* Readable Story Body */}
-                  <div className="space-y-3.5 text-brand-espresso/85 font-sans text-[15px] leading-[1.72]">
-                    {activeChapter.paragraphs.map((p, pIdx) => (
-                      <p key={pIdx}>{renderFormattedText(p)}</p>
-                    ))}
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeChapter.id}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      className="space-y-3.5 text-brand-espresso/85 font-sans text-[15px] leading-[1.72] pt-1"
+                    >
+                      {activeChapter.paragraphs.map((p, pIdx) => (
+                        <p key={pIdx}>{renderFormattedText(p)}</p>
+                      ))}
 
-                    {/* Switch to Other Perspective Button */}
-                    <div className="pt-4 mt-4 border-t border-brand-sand/60 flex items-center justify-between gap-2">
-                      <span className="font-serif italic text-lg text-brand-goldDark">
-                        {activeChapterIdx === chapters.length - 1 ? story.signoff : ''}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setActiveChapterIdx((prev) => (prev + 1) % chapters.length)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-espresso text-brand-goldLight text-[10px] font-sans font-bold uppercase tracking-[0.16em] shrink-0 active:scale-95 transition-transform"
-                      >
-                        {activeChapterIdx === 0 ? (
-                          <>
-                            <span>Read {chapters[1]?.speaker}&rsquo;s Side</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </>
-                        ) : (
-                          <>
-                            <ArrowLeft className="w-3.5 h-3.5" />
-                            <span>Back to {chapters[0]?.speaker}</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
+                      {/* Switch to Other Perspective Button */}
+                      <div className="pt-4 mt-4 border-t border-brand-sand/60 flex items-center justify-between gap-2">
+                        <span className="font-serif italic text-lg text-brand-goldDark">
+                          {activeChapterIdx === chapters.length - 1 ? story.signoff : ''}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setActiveChapterIdx((prev) => (prev + 1) % chapters.length)}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-espresso text-brand-goldLight text-[10px] font-sans font-bold uppercase tracking-[0.16em] shrink-0 active:scale-95 transition-transform"
+                        >
+                          {activeChapterIdx === 0 ? (
+                            <>
+                              <span>Read {chapters[1]?.speaker}&rsquo;s Side</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </>
+                          ) : (
+                            <>
+                              <ArrowLeft className="w-3.5 h-3.5" />
+                              <span>Back to {chapters[0]?.speaker}</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
+            </LayoutGroup>
           </>
         ) : (
           /* Classic Single-Photo Story Layout (Other couples untouched) */
