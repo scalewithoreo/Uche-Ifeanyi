@@ -1,5 +1,6 @@
 import { FC, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { useWedding } from '../context/WeddingContext';
 
 export const OurStory: FC = () => {
@@ -8,12 +9,13 @@ export const OurStory: FC = () => {
   const chapters = story.chapters;
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
   const chapterRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     setActiveChapterIdx(0);
   }, [wedding.id]);
 
-  // Switch sticky portrait automatically as reader scrolls between speakers
+  // Desktop: switch sticky portrait automatically as reader scrolls between speakers
   useEffect(() => {
     if (!chapters || chapters.length < 2) return;
 
@@ -73,16 +75,16 @@ export const OurStory: FC = () => {
   const activeChapter = chapters && chapters[activeChapterIdx] ? chapters[activeChapterIdx] : null;
 
   return (
-    <section id="our-story" className="py-20 sm:py-32 px-4 sm:px-6 bg-brand-cream relative border-t border-brand-espresso/10">
-      <div className="max-w-5xl mx-auto">
+    <section id="our-story" className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 bg-brand-cream relative border-t border-brand-espresso/10">
+      <div className={chapters && chapters.length > 0 ? 'max-w-7xl mx-auto' : 'max-w-5xl mx-auto'}>
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.8 }}
-            className="text-xs tracking-[0.3em] uppercase text-brand-goldDark font-semibold font-sans mb-3 sm:mb-4"
+            className="text-xs tracking-[0.3em] uppercase text-brand-goldDark font-semibold font-sans mb-2.5 sm:mb-3"
           >
             {story.subtitle}
           </motion.p>
@@ -97,140 +99,232 @@ export const OurStory: FC = () => {
           </motion.h2>
         </div>
 
-        {/* Dual-Perspective Scroll-Synced Story (when chapters exist) */}
+        {/* Dual-Perspective Story (Desktop: Wide Sticky Split | Mobile: Interactive Swipeable Tabs) */}
         {chapters && chapters.length > 0 && activeChapter ? (
-          <div className="flex flex-col md:flex-row gap-10 lg:gap-16 items-start relative">
-            {/* Sticky Portrait Frame — Desktop */}
-            <div className="hidden md:block w-full md:w-[44%] md:sticky md:top-28 self-start">
-              <div className="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl relative bg-brand-espresso border border-brand-gold/25">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={activeChapter.id}
-                    src={activeChapter.image}
-                    alt={activeChapter.imageAlt}
-                    initial={{ opacity: 0, scale: 1.04 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                    className={`w-full h-full object-cover ${activeChapter.objectPosition || 'object-top'}`}
-                  />
-                </AnimatePresence>
-
-                {/* Soft Editorial Bottom Vignette & Speaker Badge */}
-                <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none" />
-                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3 pointer-events-none">
+          <>
+            {/* ================= DESKTOP: Wide Editorial Sticky Split ================= */}
+            <div className="hidden md:flex flex-row gap-10 lg:gap-14 items-start relative">
+              {/* Sticky Portrait Frame */}
+              <div className="w-[36%] lg:w-[33%] sticky top-28 self-start shrink-0">
+                <div className="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl relative bg-brand-espresso border border-brand-gold/25">
                   <AnimatePresence mode="wait">
-                    <motion.div
-                      key={`${activeChapter.id}-label`}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.4 }}
-                    >
-                      <span className="text-[10px] font-sans uppercase tracking-[0.26em] text-[#E6C687] font-bold block">
-                        {activeChapter.label}
-                      </span>
-                      <p className="font-serif italic text-3xl text-white leading-tight mt-0.5 drop-shadow">
-                        {activeChapter.speaker}
-                      </p>
-                    </motion.div>
+                    <motion.img
+                      key={activeChapter.id}
+                      src={activeChapter.image}
+                      alt={activeChapter.imageAlt}
+                      initial={{ opacity: 0, scale: 1.04 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                      className={`w-full h-full object-cover ${activeChapter.objectPosition || 'object-top'}`}
+                    />
                   </AnimatePresence>
-                  <span className="text-[10px] font-mono tracking-widest text-white/75 uppercase">
-                    0{activeChapterIdx + 1} / 0{chapters.length}
-                  </span>
+
+                  {/* Soft Editorial Bottom Vignette & Speaker Badge */}
+                  <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3 pointer-events-none">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={`${activeChapter.id}-label`}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.4 }}
+                      >
+                        <span className="text-[10px] font-sans uppercase tracking-[0.26em] text-[#E6C687] font-bold block">
+                          {activeChapter.label}
+                        </span>
+                        <p className="font-serif italic text-3xl text-white leading-tight mt-0.5 drop-shadow">
+                          {activeChapter.speaker}
+                        </p>
+                      </motion.div>
+                    </AnimatePresence>
+                    <span className="text-[10px] font-mono tracking-widest text-white/75 uppercase">
+                      0{activeChapterIdx + 1} / 0{chapters.length}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Clean Perspective Switcher Pills Under Sticky Frame */}
+                <div className="mt-4 flex items-center justify-center gap-2">
+                  {chapters.map((ch, idx) => {
+                    const isActive = idx === activeChapterIdx;
+                    return (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => scrollToChapter(idx)}
+                        className={`px-4 py-1.5 rounded-full text-[11px] font-sans font-bold uppercase tracking-[0.18em] transition-all border ${
+                          isActive
+                            ? 'bg-brand-espresso text-brand-goldLight border-brand-espresso shadow-sm'
+                            : 'bg-white/70 text-brand-muted border-brand-sand hover:border-brand-gold/60 hover:text-brand-espresso'
+                        }`}
+                      >
+                        {ch.speaker}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Clean Perspective Switcher Pills Under Sticky Frame */}
-              <div className="mt-4 flex items-center justify-center gap-2">
-                {chapters.map((ch, idx) => {
-                  const isActive = idx === activeChapterIdx;
+              {/* Wide Scrolling Speaker Chapters (much less vertical scrolling!) */}
+              <div className="flex-1 min-w-0 space-y-12 lg:space-y-16">
+                {chapters.map((chapter, chIdx) => {
+                  const isActive = chIdx === activeChapterIdx;
                   return (
-                    <button
-                      key={ch.id}
-                      type="button"
-                      onClick={() => scrollToChapter(idx)}
-                      className={`px-4 py-1.5 rounded-full text-[11px] font-sans font-bold uppercase tracking-[0.18em] transition-all border ${
-                        isActive
-                          ? 'bg-brand-espresso text-brand-goldLight border-brand-espresso shadow-sm'
-                          : 'bg-white/70 text-brand-muted border-brand-sand hover:border-brand-gold/60 hover:text-brand-espresso'
+                    <motion.div
+                      key={chapter.id}
+                      ref={(el) => { chapterRefs.current[chIdx] = el; }}
+                      data-chapter-idx={chIdx}
+                      initial={{ opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: '-80px' }}
+                      transition={{ duration: 0.7 }}
+                      className={`relative transition-opacity duration-500 ${
+                        isActive ? 'opacity-100' : 'opacity-55'
                       }`}
                     >
-                      {ch.speaker}
-                    </button>
+                      <div className="flex items-center gap-3 mb-4 pb-3 border-b border-brand-espresso/12">
+                        <span className="inline-block w-8 h-[1.5px] bg-brand-goldDark/70" />
+                        <div className="flex items-baseline gap-3">
+                          <h3 className="font-serif text-3xl lg:text-[34px] text-brand-espresso leading-tight">
+                            {chapter.speaker}
+                          </h3>
+                          <span className="text-[10px] font-sans uppercase tracking-[0.25em] text-brand-goldDark font-bold">
+                            {chapter.label}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4 text-brand-espresso/85 font-sans text-[16px] lg:text-[17px] leading-[1.78] border-l-2 border-brand-gold/30 pl-6">
+                        {chapter.paragraphs.map((p, pIdx) => (
+                          <p key={pIdx}>{renderFormattedText(p)}</p>
+                        ))}
+                      </div>
+                    </motion.div>
                   );
                 })}
+
+                <div className="pt-3 border-t border-brand-espresso/10">
+                  <p className="font-serif italic text-2xl sm:text-3xl text-brand-goldDark">
+                    {story.signoff}
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Scrolling Speaker Chapters */}
-            <div className="w-full md:w-[56%] space-y-16 sm:space-y-24">
-              {chapters.map((chapter, chIdx) => {
-                const isActive = chIdx === activeChapterIdx;
-                return (
-                  <motion.div
-                    key={chapter.id}
-                    ref={(el) => { chapterRefs.current[chIdx] = el; }}
-                    data-chapter-idx={chIdx}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-80px' }}
-                    transition={{ duration: 0.7 }}
-                    className={`relative transition-opacity duration-500 ${
-                      isActive ? 'md:opacity-100' : 'md:opacity-50'
-                    }`}
-                  >
-                    {/* Mobile Portrait Header Card */}
-                    <div className="md:hidden mb-6 aspect-[4/5] rounded-3xl overflow-hidden shadow-lg relative bg-brand-espresso border border-brand-gold/25">
-                      <img
-                        loading="lazy"
-                        decoding="async"
-                        src={chapter.image}
-                        alt={chapter.imageAlt}
-                        className={`w-full h-full object-cover ${chapter.objectPosition || 'object-top'}`}
-                      />
-                      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none" />
-                      <div className="absolute bottom-4 left-4 right-4 pointer-events-none">
-                        <span className="text-[10px] font-sans uppercase tracking-[0.26em] text-[#E6C687] font-bold block">
-                          {chapter.label}
+            {/* ================= MOBILE: Interactive Swipeable Story Card ================= */}
+            <div
+              className="md:hidden"
+              onTouchStart={(e) => {
+                touchStartX.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (touchStartX.current === null) return;
+                const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+                const delta = endX - touchStartX.current;
+                touchStartX.current = null;
+                if (Math.abs(delta) > 50) {
+                  if (delta < 0) {
+                    setActiveChapterIdx((prev) => (prev + 1) % chapters.length);
+                  } else {
+                    setActiveChapterIdx((prev) => (prev - 1 + chapters.length) % chapters.length);
+                  }
+                }
+              }}
+            >
+              {/* Segmented Pill Toggle */}
+              <div className="flex justify-center mb-5">
+                <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/90 border border-brand-sand shadow-sm">
+                  {chapters.map((ch, idx) => {
+                    const isActive = idx === activeChapterIdx;
+                    return (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => setActiveChapterIdx(idx)}
+                        className={`px-5 py-2 rounded-full text-[11px] font-sans font-bold uppercase tracking-[0.16em] transition-all whitespace-nowrap ${
+                          isActive
+                            ? 'bg-brand-espresso text-brand-goldLight shadow-sm'
+                            : 'text-brand-muted hover:text-brand-espresso'
+                        }`}
+                      >
+                        {ch.speaker}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Swipeable Story Card */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeChapter.id}
+                  initial={{ opacity: 0, x: 18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -18 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="bg-white/80 rounded-3xl overflow-hidden border border-brand-sand/70 shadow-lg"
+                >
+                  {/* Compact Editorial Portrait Banner */}
+                  <div className="relative aspect-[16/11] bg-brand-espresso overflow-hidden">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={activeChapter.image}
+                      alt={activeChapter.imageAlt}
+                      className={`w-full h-full object-cover ${activeChapter.objectPosition || 'object-top'}`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
+                    <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between pointer-events-none">
+                      <div>
+                        <span className="text-[10px] font-sans uppercase tracking-[0.24em] text-[#E6C687] font-bold block">
+                          {activeChapter.label}
                         </span>
                         <p className="font-serif italic text-3xl text-white leading-tight drop-shadow">
-                          {chapter.speaker}
+                          {activeChapter.speaker}
                         </p>
                       </div>
+                      <span className="text-[10px] font-sans tracking-widest text-white/75 uppercase">
+                        Swipe &harr;
+                      </span>
                     </div>
+                  </div>
 
-                    {/* Desktop Chapter Heading */}
-                    <div className="hidden md:flex items-center gap-3 mb-6 pb-3 border-b border-brand-espresso/12">
-                      <span className="inline-block w-8 h-[1.5px] bg-brand-goldDark/70" />
-                      <div>
-                        <span className="text-[10px] font-sans uppercase tracking-[0.25em] text-brand-goldDark font-bold block">
-                          {chapter.label}
-                        </span>
-                        <h3 className="font-serif text-3xl text-brand-espresso leading-tight">
-                          {chapter.speaker}
-                        </h3>
-                      </div>
+                  {/* Readable Story Body */}
+                  <div className="p-5 sm:p-6 space-y-3.5 text-brand-espresso/85 font-sans text-[15px] leading-[1.72]">
+                    {activeChapter.paragraphs.map((p, pIdx) => (
+                      <p key={pIdx}>{renderFormattedText(p)}</p>
+                    ))}
+
+                    {/* Switch to Other Perspective Button */}
+                    <div className="pt-4 mt-4 border-t border-brand-sand/60 flex items-center justify-between gap-2">
+                      <span className="font-serif italic text-lg text-brand-goldDark">
+                        {activeChapterIdx === chapters.length - 1 ? story.signoff : ''}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveChapterIdx((prev) => (prev + 1) % chapters.length)}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-espresso text-brand-goldLight text-[10px] font-sans font-bold uppercase tracking-[0.16em] shrink-0 active:scale-95 transition-transform"
+                      >
+                        {activeChapterIdx === 0 ? (
+                          <>
+                            <span>Read {chapters[1]?.speaker}&rsquo;s Side</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </>
+                        ) : (
+                          <>
+                            <ArrowLeft className="w-3.5 h-3.5" />
+                            <span>Back to {chapters[0]?.speaker}</span>
+                          </>
+                        )}
+                      </button>
                     </div>
-
-                    {/* Chapter Paragraphs */}
-                    <div className="space-y-5 text-brand-espresso/85 font-sans text-base sm:text-[17px] leading-[1.85] border-l-2 border-brand-gold/30 pl-5 sm:pl-6">
-                      {chapter.paragraphs.map((p, pIdx) => (
-                        <p key={pIdx}>{renderFormattedText(p)}</p>
-                      ))}
-                    </div>
-                  </motion.div>
-                );
-              })}
-
-              {/* Sign-Off */}
-              <div className="pt-2 border-t border-brand-espresso/10">
-                <p className="font-serif italic text-2xl sm:text-3xl text-brand-goldDark">
-                  {story.signoff}
-                </p>
-              </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
-          </div>
+          </>
         ) : (
           /* Classic Single-Photo Story Layout (Other couples untouched) */
           <div className="flex flex-col md:flex-row gap-12 lg:gap-20 items-start relative">
