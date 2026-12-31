@@ -13,7 +13,7 @@ function coupleMetadataPlugin(coupleKey: 'miracle-malvin' | 'busonma-bunigom' | 
         ? `${productionOrigin}/assets/uche-ifeanyi/og-hero.jpg?v=1`
         : `${productionOrigin}/assets/busonma-bunigom/og-hero.jpg?v=2052`;
       const favicon = isUche
-        ? `/assets/uche-ifeanyi/logo-ui-olive.svg?v=2`
+        ? `/assets/uche-ifeanyi/logo-ui-olive.svg?v=3`
         : `/assets/busonma-bunigom/logo-transparent-gold.png?v=2052`;
       const title = isUche
         ? 'Uche &amp; Ifeanyi — Wedding Celebration (#U&amp;Iforever)'
