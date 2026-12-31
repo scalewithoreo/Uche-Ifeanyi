@@ -143,6 +143,34 @@ export const ucheIfeanyiConfig: WeddingConfig = {
       'I know that if we have a marriage that’s even as beautiful as the relationship we’ve had, it will be an amazing one. But I know it’s going to be even better spending the rest of my life with him. Cheers to us!',
     ],
     signoff: 'With love, theswaggys',
+    chapters: [
+      {
+        id: 'ifeanyi',
+        label: 'His Perspective',
+        speaker: 'Ifeanyi',
+        image: '/assets/uche-ifeanyi/ifeanyi-story-mock.jpg?v=1',
+        imageAlt: 'Ifeanyi',
+        objectPosition: 'object-top',
+        paragraphs: [
+          'We actually met in church a couple of years back. She joined the church after I did, and I immediately noticed she was so fine, but I kept observing her. Eventually, I started dropping compliments here and there. One day, we randomly met on the staircase in church and I jokingly asked her if she was interested in boys like me. She said no, but I knew that that no was false. I knew we could be more.',
+          'A couple of months later, it was her birthday, and I used the opportunity to slide into her DMs and told her I was going to buy her ice cream. We both got busy, but a month later, I took her on that ice cream date. She actually told me much later that after that date, she knew she liked me.',
+          'A few weeks later, I asked her to be my girlfriend, and a year and a half later, I proposed because she ticked all my boxes. She ticked every single box imaginable known to man, even the ones I did not know I had. Now, here we are. She’s a real gift from God, and I can’t wait to spend the rest of my life with her.',
+        ],
+      },
+      {
+        id: 'uche',
+        label: 'Her Perspective',
+        speaker: 'Uche',
+        image: '/assets/uche-ifeanyi/uche-story-mock.jpg?v=1',
+        imageAlt: 'Uche',
+        objectPosition: 'object-top',
+        paragraphs: [
+          'We met in church, but we never really interacted with each other. Then, all of a sudden, he started dropping compliments on me. He thought he was slick, but I knew what he was trying to do. Eventually, on my birthday, he decided to be more direct, and he told me he was going to get me ice cream, which he eventually did. It was an amazing date, and it was at that point that I knew, "Oh yeah, this is a good guy. I think I could go out with him."',
+          'Eventually, he asked me to be his girlfriend, and it’s been such an amazing ride since then. He’s been my best friend. He’s been such a picture of the kind of person that even I want to be. Then, a year and a half later, he asked me to marry him. I was very surprised because I wasn’t expecting it at the time, but obviously, I said yes, and that’s why we are here now.',
+          'I know that if we have a marriage that’s even as beautiful as the relationship we’ve had, it will be an amazing one. But I know it’s going to be even better spending the rest of my life with him. Cheers to us!',
+        ],
+      },
+    ],
   },
   audio: {
     title: 'Made For Me',

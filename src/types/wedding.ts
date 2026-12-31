@@ -131,6 +131,16 @@ export interface ThemeConfig {
   looks: ColorLookItem[];
 }
 
+export interface StoryChapter {
+  id: string;
+  label: string;
+  speaker: string;
+  image: string;
+  imageAlt: string;
+  objectPosition?: string;
+  paragraphs: string[];
+}
+
 export interface StoryConfig {
   title: string;
   subtitle: string;
@@ -139,6 +149,7 @@ export interface StoryConfig {
   imageAlt: string;
   paragraphs: string[];
   signoff: string;
+  chapters?: StoryChapter[];
 }
 
 export interface AudioConfig {
