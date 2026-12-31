@@ -11,54 +11,43 @@
     </linearGradient>
   </defs>
 
-  <!-- High-contrast editorial U & I monogram with clean horizontal split -->
+  <!-- High-contrast editorial U I monogram with clean horizontal split -->
   <g mask="url(#splitCut)" fill="url(#uiLight)">
-    <!-- Bold high-contrast serif U (right stem outer edge at x=333) -->
+    <!-- Bold high-contrast serif U -->
     <path d="
-      M 102 26
-      L 208 26
-      C 194 31, 188 42, 188 58
-      L 188 212
-      C 188 262, 212 292, 256 292
-      C 296 292, 322 262, 322 212
-      L 322 58
-      C 322 42, 316 31, 302 26
-      L 352 26
-      C 338 31, 333 42, 333 58
-      L 333 214
-      C 333 278, 295 316, 232 316
-      C 168 316, 122 276, 122 210
-      L 122 58
-      C 122 42, 116 31, 102 26
+      M 122 26
+      L 228 26
+      C 214 31, 208 42, 208 58
+      L 208 212
+      C 208 262, 232 292, 276 292
+      C 316 292, 342 262, 342 212
+      L 342 58
+      C 342 42, 336 31, 322 26
+      L 372 26
+      C 358 31, 353 42, 353 58
+      L 353 214
+      C 353 278, 315 316, 252 316
+      C 188 316, 142 276, 142 210
+      L 142 58
+      C 142 42, 136 31, 122 26
       Z
     "/>
-    <!-- Balanced italic serif & centered exactly between U (333) and I (486) at x=410 -->
-    <text
-      x="410"
-      y="222"
-      text-anchor="middle"
-      font-family="Georgia, 'Times New Roman', serif"
-      font-style="italic"
-      font-size="145"
-      font-weight="400"
-      fill="url(#uiLight)"
-    >&amp;</text>
-    <!-- Bold high-contrast serif I (left stem edge at x=486) -->
+    <!-- Bold high-contrast serif I -->
     <path d="
-      M 464 26
-      L 574 26
-      C 559 31, 552 42, 552 58
-      L 552 282
-      C 552 298, 559 309, 574 314
-      L 464 314
-      C 479 309, 486 298, 486 282
-      L 486 58
-      C 486 42, 479 31, 464 26
+      M 426 26
+      L 536 26
+      C 521 31, 514 42, 514 58
+      L 514 282
+      C 514 298, 521 309, 536 314
+      L 426 314
+      C 441 309, 448 298, 448 282
+      L 448 58
+      C 448 42, 441 31, 426 26
       Z
     "/>
   </g>
 
-  <!-- Centered wide-tracked names cutting cleanly through U, &, and I -->
+  <!-- Centered wide-tracked names cutting cleanly through the monogram -->
   <text
     x="340"
     y="183"
