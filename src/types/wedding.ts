@@ -122,6 +122,7 @@ export interface ThemeConfig {
     monogram: string;
     waxSealImage: string;
     paperTextureImage: string;
+    variant?: 'classic' | 'atelier';
   };
   colors: ThemeColors;
   dressCodeDescription: string;

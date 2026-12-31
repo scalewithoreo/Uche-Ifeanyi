@@ -87,9 +87,10 @@ export const ucheIfeanyiConfig: WeddingConfig = {
     preset: 'botanical-sage',
     introStyle: 'envelope',
     envelope: {
-      monogram: 'U&I',
-      waxSealImage: '/assets/uche-ifeanyi/wax-seal-ui.svg?v=1',
+      monogram: 'UI',
+      waxSealImage: '/assets/uche-ifeanyi/wax-seal-ui.svg?v=2',
       paperTextureImage: '/assets/cotton-paper-texture.jpg',
+      variant: 'atelier',
     },
     colors: {
       primary: '#6B732A',

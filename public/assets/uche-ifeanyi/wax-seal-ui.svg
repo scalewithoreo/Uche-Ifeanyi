@@ -1,26 +1,149 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" role="img" aria-label="Embossed UI Wax Seal">
   <defs>
-    <radialGradient id="waxMain" cx="38%" cy="32%" r="68%">
-      <stop offset="0%" stop-color="#768432"/>
-      <stop offset="55%" stop-color="#556122"/>
-      <stop offset="100%" stop-color="#353D14"/>
+    <!-- Soft creamy ivory/beige wax gradient inspired by inviteatelier -->
+    <radialGradient id="waxBody" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FCF9F2"/>
+      <stop offset="48%" stop-color="#EFE8DA"/>
+      <stop offset="82%" stop-color="#DFD4BE"/>
+      <stop offset="100%" stop-color="#C8BAA0"/>
     </radialGradient>
-    <linearGradient id="embossGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F2DFB0"/>
-      <stop offset="50%" stop-color="#CFAF63"/>
-      <stop offset="100%" stop-color="#9A7B32"/>
+
+    <!-- Recessed stamped inner well -->
+    <radialGradient id="waxWell" cx="62%" cy="66%" r="68%">
+      <stop offset="0%" stop-color="#F7F2E8"/>
+      <stop offset="60%" stop-color="#E8DFCD"/>
+      <stop offset="100%" stop-color="#D2C4AA"/>
+    </radialGradient>
+
+    <!-- Top-left specular highlight rim -->
+    <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#8A7A60" stop-opacity="0.35"/>
     </linearGradient>
-    <filter id="waxShadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1E230B" flood-opacity="0.45"/>
+
+    <!-- Subtle olive-tinted blind-deboss gradient for UI -->
+    <linearGradient id="embossOlive" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3F471C"/>
+      <stop offset="100%" stop-color="#5E682B"/>
+    </linearGradient>
+
+    <!-- Realistic soft cast shadow on textured cotton paper -->
+    <filter id="sealCast" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#524634" flood-opacity="0.28"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#524634" flood-opacity="0.2"/>
+    </filter>
+
+    <!-- Soft inner ridge shading -->
+    <filter id="innerDeboss" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="blur"/>
+      <feOffset dx="0" dy="1.5" result="offsetBlur"/>
+      <feComposite in="offsetBlur" in2="SourceAlpha" operator="out" result="inv"/>
+      <feFlood flood-color="#6B5E49" flood-opacity="0.35" result="color"/>
+      <feComposite in="color" in2="inv" operator="in" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="shadow"/>
+      </feMerge>
     </filter>
   </defs>
-  <!-- Organic irregular wax rim -->
-  <path filter="url(#waxShadow)" fill="url(#waxMain)" d="M120 12 C148 10, 178 20, 198 40 C219 60, 230 88, 228 118 C227 149, 215 179, 195 199 C174 219, 146 229, 117 228 C87 227, 58 216, 38 195 C18 175, 10 146, 12 116 C14 86, 25 57, 46 37 C67 18, 92 14, 120 12 Z"/>
-  <!-- Inner stamped ring -->
-  <circle cx="120" cy="120" r="84" fill="#46501B" stroke="url(#embossGold)" stroke-width="4" opacity="0.95"/>
-  <circle cx="120" cy="120" r="76" fill="none" stroke="#EBE6D6" stroke-width="1" opacity="0.45"/>
-  <!-- Embossed U & I -->
-  <text x="86" y="138" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="64" fill="url(#embossGold)">U</text>
-  <text x="122" y="134" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="32" fill="#EBE6D6">&amp;</text>
-  <text x="156" y="138" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="64" fill="url(#embossGold)">I</text>
+
+  <!-- Organic hand-poured irregular wax disc -->
+  <path
+    filter="url(#sealCast)"
+    fill="url(#waxBody)"
+    d="M140 16
+       C170 14, 198 24, 218 44
+       C239 64, 256 89, 260 120
+       C264 150, 254 182, 236 206
+       C218 230, 191 250, 160 256
+       C128 262, 92 257, 66 239
+       C40 221, 22 192, 18 160
+       C14 128, 22 92, 42 66
+       C62 40, 89 24, 118 18
+       C125 16.5, 132 16, 140 16 Z"
+  />
+
+  <!-- Soft outer puffy rim sheen -->
+  <path
+    fill="none"
+    stroke="url(#rimHighlight)"
+    stroke-width="4"
+    opacity="0.85"
+    d="M140 26
+       C167 24, 193 33, 211 51
+       C230 69, 246 92, 250 121
+       C253 149, 244 178, 228 200
+       C211 222, 186 241, 158 246
+       C128 251, 95 247, 72 230
+       C48 214, 32 187, 28 158
+       C25 129, 32 96, 50 72
+       C68 48, 93 33, 120 28 Z"
+  />
+
+  <!-- Stamped recessed circular well -->
+  <circle cx="140" cy="138" r="88" fill="url(#waxWell)" filter="url(#innerDeboss)"/>
+  <circle cx="140" cy="138" r="88" fill="none" stroke="#C4B59A" stroke-width="2" opacity="0.7"/>
+  <circle cx="140" cy="138" r="85" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.65"/>
+
+  <!-- Subtle olive botanical accent sprigs -->
+  <g fill="none" stroke="#6B732A" stroke-width="1.2" opacity="0.65">
+    <path d="M122 86 Q140 78 158 86" stroke-linecap="round"/>
+    <ellipse cx="131" cy="81" rx="4.2" ry="2" transform="rotate(-22 131 81)" fill="#6B732A" stroke="none"/>
+    <ellipse cx="149" cy="81" rx="4.2" ry="2" transform="rotate(22 149 81)" fill="#6B732A" stroke="none"/>
+    <circle cx="140" cy="79" r="1.6" fill="#6B732A" stroke="none"/>
+  </g>
+
+  <!-- Embossed high-contrast editorial UI monogram (white catchlight + pressed shadow + olive tone) -->
+  <g>
+    <!-- Lower bright catchlight (emboss bottom edge) -->
+    <text
+      x="140"
+      y="165"
+      text-anchor="middle"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="82"
+      font-weight="400"
+      letter-spacing="4"
+      fill="#FFFFFF"
+      opacity="0.88"
+    >UI</text>
+    <!-- Upper dark shadow (emboss top edge) -->
+    <text
+      x="140"
+      y="162"
+      text-anchor="middle"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="82"
+      font-weight="400"
+      letter-spacing="4"
+      fill="#383022"
+      opacity="0.28"
+    >UI</text>
+    <!-- Main stamped olive-gold embossed UI -->
+    <text
+      x="140"
+      y="163.5"
+      text-anchor="middle"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="82"
+      font-weight="400"
+      letter-spacing="4"
+      fill="url(#embossOlive)"
+      opacity="0.9"
+    >UI</text>
+  </g>
+
+  <!-- Subtle date engraved below -->
+  <text
+    x="140"
+    y="194"
+    text-anchor="middle"
+    font-family="'Montserrat', 'Avenir Next', 'Segoe UI', Arial, sans-serif"
+    font-size="9"
+    font-weight="600"
+    letter-spacing="3.5"
+    fill="#6B732A"
+    opacity="0.72"
+  >20 · 03 · 27</text>
 </svg>

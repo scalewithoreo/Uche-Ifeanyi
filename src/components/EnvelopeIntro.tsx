@@ -12,6 +12,8 @@ interface EnvelopeIntroProps {
 
 export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onComplete, onOpeningStart }) => {
   const { wedding } = useWedding();
+  const isAtelier = wedding.theme.envelope?.variant === 'atelier';
+
   // Always start sealed on page refresh so animation runs fresh every time
   const [stage, setStage] = useState<'sealed' | 'opening' | 'dismissed'>('sealed');
   const openedRef = useRef(false);
@@ -23,7 +25,6 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onComplete, onOpen
   useEffect(() => {
     audioManager.init(wedding.audio?.src);
 
-    // Lock scroll while envelope covers the viewport
     if (stage !== 'dismissed') {
       document.body.style.overflow = 'hidden';
     }
@@ -44,13 +45,12 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onComplete, onOpen
       unsubscribe();
       delete (window as any).replayWeddingEnvelope;
     };
-  }, [stage]);
+  }, [stage, wedding.audio?.src]);
 
   const handleOpenEnvelope = () => {
     if (openedRef.current || stage !== 'sealed') return;
     openedRef.current = true;
 
-    // 1. Play music if not muted
     try {
       if (!audioManager.isMuted) {
         audioManager.play();
@@ -59,36 +59,34 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onComplete, onOpen
       console.warn('Audio play failed:', e);
     }
 
-    // 2. Confetti sparkle blast from center
-    try {
-      confetti({
-        particleCount: 55,
-        spread: 90,
-        origin: { y: 0.52 },
-        colors: ['#B91C1C', '#991B1B', '#E5A93C', '#F5EDE4', '#FFFFFF'],
-        startVelocity: 30,
-        gravity: 0.75,
-        ticks: 160,
-        disableForReducedMotion: true,
-      });
-    } catch (e) {}
+    // Classic variant gets confetti burst; Atelier stays serene & airy like inviteatelier.co
+    if (!isAtelier) {
+      try {
+        confetti({
+          particleCount: 55,
+          spread: 90,
+          origin: { y: 0.52 },
+          colors: ['#B91C1C', '#991B1B', '#E5A93C', '#F5EDE4', '#FFFFFF'],
+          startVelocity: 30,
+          gravity: 0.75,
+          ticks: 160,
+          disableForReducedMotion: true,
+        });
+      } catch (e) {}
+    }
 
-    // 3. Initiate Instant Smooth Pull-Back Reveal Sequence
     setStage('opening');
     if (onOpeningStart) onOpeningStart();
 
-    // 4. Smooth reveal completes within 1.15s, dismiss overlay and unlock body scroll
     setTimeout(() => {
       setStage('dismissed');
       document.body.style.overflow = '';
       if (onComplete) onComplete();
-    }, 1150);
+    }, isAtelier ? 1500 : 1150);
   };
 
   const handleTrigger = (e?: React.SyntheticEvent) => {
-    if (e) {
-      e.stopPropagation();
-    }
+    if (e) e.stopPropagation();
     handleOpenEnvelope();
   };
 
@@ -112,9 +110,207 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onComplete, onOpen
   const paperTextureStyle: React.CSSProperties = {
     backgroundImage: `url('/assets/cotton-paper-texture.jpg')`,
     backgroundSize: '750px auto',
-    backgroundColor: '#F7F3EE',
+    backgroundColor: isAtelier ? '#EFE9DB' : '#F7F3EE',
   };
 
+  // ================= ATELIER 3D HINGED ENVELOPE (inviteatelier.co style) =================
+  if (isAtelier) {
+    return (
+      <AnimatePresence>
+        <motion.div
+          key="atelier-3d-envelope"
+          initial={{ opacity: 1 }}
+          animate={
+            stage === 'opening'
+              ? {
+                  opacity: [1, 1, 0],
+                  transition: { duration: 1.5, times: [0, 0.58, 1], ease: 'easeInOut' },
+                }
+              : { opacity: 1 }
+          }
+          className={`fixed inset-0 z-[100] w-screen h-screen overflow-hidden select-none ${
+            stage === 'sealed' ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none'
+          }`}
+          style={{ perspective: '2000px', backgroundColor: '#F3EFE6' }}
+          onClick={stage === 'sealed' ? handleTrigger : undefined}
+        >
+          {/* Soft warm interior ivory glow revealed as the top flap lifts */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: 'radial-gradient(circle at 50% 44%, #FAF7F0 0%, #EFE9DC 65%, #E4DAC6 100%)',
+            }}
+          />
+
+          {/* Subtle minimal Skip button */}
+          <button
+            onClick={handleSkip}
+            className="fixed top-4 sm:top-6 right-4 sm:right-8 z-[110] flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#3A3528]/10 hover:bg-[#3A3528]/20 backdrop-blur-sm border border-[#3A3528]/15 text-[#4A4333] text-[10px] font-sans tracking-[0.22em] uppercase transition-all cursor-pointer pointer-events-auto"
+            aria-label="Skip into website"
+          >
+            <span>Skip</span>
+            <ArrowRight className="w-3 h-3" />
+          </button>
+
+          {/* Subtle minimal Audio toggle */}
+          <button
+            onClick={handleAudioToggle}
+            className="fixed top-4 sm:top-6 left-4 sm:left-8 z-[110] flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#3A3528]/10 hover:bg-[#3A3528]/20 backdrop-blur-sm border border-[#3A3528]/15 text-[#4A4333] text-[10px] font-sans tracking-[0.18em] uppercase transition-all cursor-pointer pointer-events-auto"
+            aria-label={isMuted || !isPlaying ? 'Unmute wedding music' : 'Mute wedding music'}
+          >
+            {isMuted || !isPlaying ? (
+              <VolumeX className="w-3.5 h-3.5 opacity-70" />
+            ) : (
+              <Volume2 className="w-3.5 h-3.5 text-[#5E682B]" />
+            )}
+            <span className="hidden sm:inline">{isMuted || !isPlaying ? 'Sound Off' : 'Playing'}</span>
+          </button>
+
+          {/* Stationary Textured Paper Pocket & Diagonal Folds */}
+          <motion.div
+            animate={
+              stage === 'opening'
+                ? { scale: 1.04, opacity: 0, transition: { duration: 1.15, delay: 0.25, ease: [0.22, 1, 0.36, 1] } }
+                : { scale: 1, opacity: 1 }
+            }
+            className="relative w-full h-full overflow-hidden"
+            style={{ transformStyle: 'preserve-3d' }}
+          >
+            {/* Left Fold */}
+            <div
+              style={{
+                ...paperTextureStyle,
+                clipPath: 'polygon(0% 0%, 50.5% 50.5%, 0% 100%)',
+              }}
+              className="absolute inset-0 z-10 pointer-events-none"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-[#2D2618]/[0.05] via-transparent to-[#2D2618]/[0.12]" />
+            </div>
+
+            {/* Right Fold */}
+            <div
+              style={{
+                ...paperTextureStyle,
+                clipPath: 'polygon(100% 0%, 100% 100%, 49.5% 50.5%)',
+              }}
+              className="absolute inset-0 z-10 pointer-events-none"
+            >
+              <div className="absolute inset-0 bg-gradient-to-l from-[#2D2618]/[0.05] via-transparent to-[#2D2618]/[0.14]" />
+            </div>
+
+            {/* Bottom Triangular Fold with crisp crease */}
+            <div
+              style={{
+                ...paperTextureStyle,
+                clipPath: 'polygon(0% 100%, 50% 48.5%, 100% 100%)',
+                filter: 'drop-shadow(0 -8px 18px rgba(64, 52, 34, 0.14))',
+              }}
+              className="absolute inset-0 z-20 pointer-events-none"
+            >
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2D2618]/[0.10] via-transparent to-white/25" />
+            </div>
+
+            {/* Crisp subtle hairline fold seams */}
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              className="absolute inset-0 w-full h-full z-25 pointer-events-none"
+            >
+              <line x1="0" y1="100" x2="50" y2="48.5" stroke="rgba(90,76,54,0.16)" strokeWidth="0.18" />
+              <line x1="100" y1="100" x2="50" y2="48.5" stroke="rgba(90,76,54,0.16)" strokeWidth="0.18" />
+            </svg>
+
+            {/* ================= 3D HINGED TOP FLAP ================= */}
+            <motion.div
+              initial={{ rotateX: 0 }}
+              animate={
+                stage === 'opening'
+                  ? {
+                      rotateX: 168,
+                      transition: { duration: 1.05, ease: [0.22, 1, 0.36, 1] },
+                    }
+                  : { rotateX: 0 }
+              }
+              style={{
+                transformOrigin: 'top center',
+                transformStyle: 'preserve-3d',
+                backfaceVisibility: 'visible',
+              }}
+              className="absolute inset-0 z-30 pointer-events-none"
+            >
+              <div
+                style={{
+                  ...paperTextureStyle,
+                  clipPath: 'polygon(0% 0%, 100% 0%, 50% 51.5%)',
+                  filter: 'drop-shadow(0 12px 24px rgba(58, 46, 30, 0.22))',
+                }}
+                className="absolute inset-0"
+              >
+                <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-[#2D2618]/[0.11]" />
+              </div>
+
+              {/* Crisp diagonal crease lines on top flap */}
+              <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                className="absolute inset-0 w-full h-full pointer-events-none"
+              >
+                <line x1="0" y1="0" x2="50" y2="51.5" stroke="rgba(82,68,48,0.18)" strokeWidth="0.2" />
+                <line x1="100" y1="0" x2="50" y2="51.5" stroke="rgba(82,68,48,0.18)" strokeWidth="0.2" />
+              </svg>
+            </motion.div>
+
+            {/* ================= EMBOSSED UI WAX SEAL (CENTER) ================= */}
+            <div className="absolute top-[50.5%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 pointer-events-auto">
+              <motion.button
+                type="button"
+                onClick={handleTrigger}
+                animate={
+                  stage === 'opening'
+                    ? {
+                        scale: 1.12,
+                        y: -18,
+                        opacity: 0,
+                        transition: { duration: 0.42, ease: 'easeOut' },
+                      }
+                    : {
+                        scale: [1, 1.028, 1],
+                        transition: { repeat: Infinity, duration: 2.8, ease: 'easeInOut' },
+                      }
+                }
+                className="relative cursor-pointer focus:outline-none rounded-full active:scale-95 hover:scale-105 transition-transform touch-manipulation"
+                aria-label="Tap the seal to open invitation"
+              >
+                <div className="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 flex items-center justify-center pointer-events-none">
+                  <img
+                    src={wedding.theme.envelope?.waxSealImage}
+                    alt={`${wedding.couple.title} Wax Seal`}
+                    className="w-full h-full object-contain select-none pointer-events-none"
+                    draggable={false}
+                  />
+                </div>
+              </motion.button>
+            </div>
+
+            {/* Quiet serif whisper prompt near the bottom (inviteatelier style) */}
+            <motion.p
+              initial={{ opacity: 0, y: 6 }}
+              animate={
+                stage === 'opening'
+                  ? { opacity: 0, transition: { duration: 0.25 } }
+                  : { opacity: [0.55, 0.9, 0.55], transition: { repeat: Infinity, duration: 3.2, ease: 'easeInOut' } }
+              }
+              className="fixed bottom-12 sm:bottom-14 inset-x-0 z-40 text-center font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.34em] text-[#6B614F] pointer-events-none select-none"
+            >
+              Tap the seal to open
+            </motion.p>
+          </motion.div>
+        </motion.div>
+      </AnimatePresence>
+    );
+  }
+
+  // ================= CLASSIC 4-PART PULL-BACK ENVELOPE (Other couples untouched) =================
   return (
     <AnimatePresence>
       <motion.div
