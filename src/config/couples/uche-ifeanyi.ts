@@ -213,7 +213,7 @@ export const ucheIfeanyiConfig: WeddingConfig = {
     },
     {
       question: 'What are the wedding dates and venues?',
-      answer: 'Our Exchange of Vows takes place on Saturday, March 20, 2027 at 12:00 PM at Baywater Park (8a Wole Olateju Cres, Lekki Phase I, Lagos). Our Wedding Reception follows at 2:00 PM at Villa Dome (Okunola Martins Cl, off Okotie Eboh Street, off Awolowo Road, Ikoyi, Lagos).',
+      answer: 'Our Exchange of Vows takes place on Saturday, March 20, 2027 at 12:00 PM at Baywater Park (8a Wole Olateju Cres, Lekki Phase I, Lagos).\n\nOur Wedding Reception follows at 2:00 PM at Villa Dome (Okunola Martins Cl, off Okotie Eboh Street, off Awolowo Road, Ikoyi, Lagos).',
     },
     {
       question: 'What is the colour code or dress theme?',

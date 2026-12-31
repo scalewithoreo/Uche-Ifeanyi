@@ -111,7 +111,7 @@ export const QandA: FC = () => {
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                   >
-                    <div className="px-6 pb-6 pt-2 font-sans text-brand-muted text-[15px] sm:text-base leading-relaxed border-t border-brand-sand/20">
+                    <div className="px-6 pb-6 pt-5 font-sans text-brand-muted text-[15px] sm:text-base leading-relaxed border-t border-brand-sand/20 whitespace-pre-line">
                       {faq.contacts && faq.contacts.length > 0 ? (
                         <div>
                           {faq.answer ? (
