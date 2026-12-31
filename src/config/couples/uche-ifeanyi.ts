@@ -17,7 +17,7 @@ export const ucheIfeanyiConfig: WeddingConfig = {
     hashtag: '#U&Iforever',
     locationText: 'Lagos, Nigeria',
     dateTeaser: 'March 2027',
-    logoImage: '/assets/uche-ifeanyi/logo-ui.svg?v=1',
+    logoImage: '/assets/uche-ifeanyi/logo-ui.svg?v=2',
     heroImage: '/assets/uche-ifeanyi/hero-mock.jpg?v=1',
     heroMobileImage: '/assets/uche-ifeanyi/hero-mock.jpg?v=1',
     heroObjectPosition: 'center center',
