@@ -102,22 +102,32 @@ export function App() {
 
   const isPublicMode = import.meta.env.VITE_SITE_MODE === 'public';
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(wedding.theme.introStyle !== 'envelope');
+  const [isHeroRevealing, setIsHeroRevealing] = useState(wedding.theme.introStyle !== 'envelope');
 
   // If wedding switches or resets
   useEffect(() => {
-    setIsEnvelopeOpen(wedding.theme.introStyle !== 'envelope');
+    const noIntro = wedding.theme.introStyle !== 'envelope';
+    setIsEnvelopeOpen(noIntro);
+    setIsHeroRevealing(noIntro);
   }, [wedding.theme.introStyle]);
 
   const homeView = (
     <>
       {wedding.theme.introStyle === 'envelope' && (
         <EnvelopeIntro 
-          onComplete={() => setIsEnvelopeOpen(true)} 
+          onOpeningStart={() => {
+            const delayMs = wedding.theme.envelope?.variant === 'atelier' ? 450 : 120;
+            setTimeout(() => setIsHeroRevealing(true), delayMs);
+          }}
+          onComplete={() => {
+            setIsEnvelopeOpen(true);
+            setIsHeroRevealing(true);
+          }} 
         />
       )}
       <Navbar onOpenRsvp={scrollToRsvp} />
       <main className="overflow-x-hidden w-full max-w-[100vw]">
-        <Hero onRsvpClick={scrollToRsvp} />
+        <Hero onRsvpClick={scrollToRsvp} revealReady={isHeroRevealing} />
         <WarmWelcome />
         <OurStory />
         {!isPublicMode && <Countdown />}
